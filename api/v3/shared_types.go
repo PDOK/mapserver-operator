@@ -264,7 +264,8 @@ type TIF struct {
 
 	// "When a band represents nominal or ordinal data the class name (from styling) can be included in the getFeatureInfo"
 	// +kubebuilder:default:=false
-	GetFeatureInfoIncludesClass bool `json:"getFeatureInfoIncludesClass,omitempty"`
+	// +optional
+	GetFeatureInfoIncludesClass bool `json:"getFeatureInfoIncludesClass"`
 }
 
 // Column maps a source column name to an optional alias for output.
