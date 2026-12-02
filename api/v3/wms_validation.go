@@ -198,7 +198,7 @@ func validateLayerWithMapfile(layer AnnotatedLayer, path *field.Path, wms *WMS, 
 			wms.GetName(),
 		)
 	}
-	if !hasCustomMapfile && service.DataEPSG != "EPSG:28992" && !layer.hasBoundingBoxForCRS(service.DataEPSG) && layer.Name != nil {
+	if !hasCustomMapfile && service.DataEPSG != "EPSG:28992" && !layer.hasBoundingBoxForCRS(service.DataEPSG) && layer.Name != nil { //nolint:goconst
 		*allErrs = append(*allErrs, field.Required(
 			path.Child("boundingBoxes").Child("crs"),
 			fmt.Sprintf("must contain a boundingBox for CRS %s when service.dataEPSG is not 'EPSG:28992'", service.DataEPSG),

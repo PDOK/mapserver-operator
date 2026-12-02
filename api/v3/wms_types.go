@@ -370,7 +370,7 @@ func (wmsService *WMSService) GetBoundingBox() WMSBoundingBox {
 	}
 
 	return WMSBoundingBox{
-		CRS: "EPSG:28992",
+		CRS: "EPSG:28992", //nolint:goconst
 		BBox: smoothoperatormodel.BBox{
 			MinX: "-25000",
 			MaxX: "280000",
