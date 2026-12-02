@@ -15,7 +15,7 @@ var defaultWMSBoundingBox = wms130.EXGeographicBoundingBox{
 //nolint:unused
 func getDefaultWMSCRSes() []wms130.CRS {
 	return []wms130.CRS{{
-		Namespace: "EPSG",
+		Namespace: "EPSG", //nolint:goconst
 		Code:      28992,
 	}, {
 		Namespace: "EPSG",
