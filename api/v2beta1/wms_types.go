@@ -131,7 +131,3 @@ type WMSList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []WMS `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&WMS{}, &WMSList{})
-}
