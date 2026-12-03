@@ -43,7 +43,7 @@ func ValidateWFS(wfs *WFS, warnings *[]string, allErrs *field.ErrorList) {
 	service := wfs.Spec.Service
 	path := field.NewPath("spec").Child("service")
 
-	if service.Mapfile == nil && service.DefaultCrs != "EPSG:28992" && service.Bbox == nil {
+	if service.Mapfile == nil && service.DefaultCrs != "EPSG:28992" && service.Bbox == nil { //nolint:goconst
 		*allErrs = append(*allErrs, field.Required(
 			path.Child("bbox").Child("defaultCRS"),
 			"when service.defaultCRS is not 'EPSG:28992'",

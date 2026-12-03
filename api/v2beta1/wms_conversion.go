@@ -484,10 +484,10 @@ func getDefaultWMSLayerBoundingBoxes(defaultBbox *pdoknlv3.WMSBoundingBox) []pdo
 		{
 			CRS: "EPSG:4258",
 			BBox: smoothoperatormodel.BBox{
-				MinX: "50.2129",
-				MinY: "2.52713",
-				MaxX: "55.7212",
-				MaxY: "7.37403",
+				MinX: "50.2129", //nolint:goconst
+				MinY: "2.52713", //nolint:goconst
+				MaxX: "55.7212", //nolint:goconst
+				MaxY: "7.37403", //nolint:goconst
 			},
 		},
 		{
