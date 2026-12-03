@@ -76,10 +76,6 @@ type WFSList struct {
 	Items           []WFS `json:"items"`
 }
 
-func init() {
-	SchemeBuilder.Register(&WFS{}, &WFSList{})
-}
-
 // WFSSpec vertegenwoordigt de hoofdstruct voor de YAML-configuratie
 // +kubebuilder:validation:XValidation:rule="!has(self.ingressRouteUrls) || self.ingressRouteUrls.exists_one(x, x.url == self.service.url)",messageExpression="'ingressRouteUrls should include service.url '+self.service.url"
 type WFSSpec struct {

@@ -85,10 +85,6 @@ type WMSList struct {
 	Items           []WMS `json:"items"`
 }
 
-func init() {
-	SchemeBuilder.Register(&WMS{}, &WMSList{})
-}
-
 // WMSSpec defines the desired state of WMS.
 // +kubebuilder:validation:XValidation:rule="!has(self.ingressRouteUrls) || self.ingressRouteUrls.exists_one(x, x.url == self.service.url)",messageExpression="'ingressRouteUrls should include service.url '+self.service.url"
 type WMSSpec struct {
