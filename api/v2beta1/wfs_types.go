@@ -89,7 +89,3 @@ type FeatureType struct {
 	Extent                    *string  `json:"extent,omitempty"`
 	Data                      Data     `json:"data"`
 }
-
-func init() {
-	SchemeBuilder.Register(&WFS{}, &WFSList{})
-}

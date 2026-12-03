@@ -29,8 +29,8 @@ package v3
 
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/controller-runtime/pkg/scheme"
 )
 
 var (
@@ -38,8 +38,7 @@ var (
 	GroupVersion = schema.GroupVersion{Group: "pdok.nl", Version: "v3"}
 
 	// SchemeBuilder is used to add go types to the GroupVersionKind scheme.
-	//nolint:staticcheck // Preserve the exported registration API for downstream users.
-	SchemeBuilder = &scheme.Builder{GroupVersion: GroupVersion}
+	SchemeBuilder = runtime.NewSchemeBuilder(addKnownTypes)
 
 	// AddToScheme adds the types in this group-version to the given scheme.
 	AddToScheme = SchemeBuilder.AddToScheme
@@ -54,3 +53,9 @@ var (
 		APIVersion: GroupVersion.String(),
 	}
 )
+
+func addKnownTypes(scheme *runtime.Scheme) error {
+	scheme.AddKnownTypes(GroupVersion, &WFS{}, &WFSList{}, &WMS{}, &WMSList{})
+	metav1.AddToGroupVersion(scheme, GroupVersion)
+	return nil
+}
